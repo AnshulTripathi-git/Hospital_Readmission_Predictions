@@ -1,0 +1,63 @@
+﻿============================================================
+BUILDING SQLITE DATABASE
+============================================================
+  Removed old database: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\readmission.db
+
+Loading enriched data from: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\data\processed\enriched_data.csv
+  Shape: (7798, 16)
+Creating database schema...
+  [OK] Schema created successfully
+
+Loading hospitals table...
+  [OK] Loaded 2,403 hospitals
+
+Loading readmission_stats table...
+  [OK] Loaded 7,798 readmission records
+
+Loading model_predictions table...
+  [OK] Loaded 1,560 predictions
+
+[OK] Database saved to: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\readmission.db
+
+============================================================
+RUNNING ANALYSIS QUERIES
+============================================================
+
+--------------------------------------------------
+  Q1: Overall at-risk rate
+--------------------------------------------------
+ total_records  at_risk_count  at_risk_rate_pct
+          7798           4183             53.64
+
+--------------------------------------------------
+  Q2: At-risk rate by condition (measure_name), sorted descending
+--------------------------------------------------
+          measure_name  total  at_risk_count  at_risk_rate_pct
+    READM-30-CABG-HRRP    355            215             60.56
+    READM-30-COPD-HRRP   1506            854             56.71
+     READM-30-AMI-HRRP   1195            673             56.32
+READM-30-HIP-KNEE-HRRP    246            132             53.66
+      READM-30-HF-HRRP   2246           1155             51.42
+      READM-30-PN-HRRP   2250           1154             51.29
+
+--------------------------------------------------
+  Q3: Top 5 states by at-risk rate
+--------------------------------------------------
+state  total  at_risk_count  at_risk_rate_pct
+   NJ    222            153             68.92
+   MA    197            134             68.02
+   MS    121             81             66.94
+   GA    244            152             62.30
+   FL    566            350             61.84
+
+--------------------------------------------------
+  Q4: Risk level breakdown (from model predictions)
+--------------------------------------------------
+risk_level  count  avg_risk_score_pct
+      High    578               81.20
+    Medium    432               51.86
+       Low    550               25.72
+
+============================================================
+DATABASE BUILD COMPLETE
+============================================================

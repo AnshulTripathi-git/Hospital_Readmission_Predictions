@@ -1,0 +1,39 @@
+﻿============================================================
+EXPLORATORY DATA ANALYSIS - CMS HRRP DATA
+============================================================
+Loaded enriched data: (7798, 16)
+
+============================================================
+KEY EDA STATISTICS
+============================================================
+  Total records: 7,798
+  At-risk: 4,183 (53.6%)
+  Unique hospitals: 2,403
+  States: 51
+
+  At-risk rate by condition:
+    Heart Bypass (CABG)       60.6%
+    Lung Disease (COPD)       56.7%
+    Heart Attack (AMI)        56.3%
+    Hip/Knee Replacement      53.7%
+    Heart Failure (HF)        51.4%
+    Pneumonia (PN)            51.3%
+
+  At-risk rate by volume bucket:
+    Small           60.0%
+    Medium          48.5%
+    Large           44.9%
+    Very Large      45.4%
+
+  Excess readmission ratio:
+    Mean:   1.0093
+    Median: 1.0060
+    Std:    0.0787
+    Min:    0.4698
+    Max:    1.5827
+
+[OK] EDA dashboard saved to: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\eda_dashboard.png
+
+============================================================
+EDA COMPLETE
+============================================================

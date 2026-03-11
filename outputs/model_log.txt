@@ -1,0 +1,150 @@
+﻿============================================================
+MODEL TRAINING PIPELINE
+============================================================
+  Loaded data: (7798, 11)
+  Train: 6,238 rows | Test: 1,560 rows
+  Target distribution (train): {1: 3346, 0: 2892}
+  Target distribution (test):  {1: 837, 0: 723}
+
+============================================================
+TRAINING MODELS
+============================================================
+
+--------------------------------------------------
+  Training Decision Tree (max_depth=5)...
+  Done.
+
+--------------------------------------------------
+  Training Random Forest (300 estimators, max_depth=10)...
+  Done.
+
+--------------------------------------------------
+  Training XGBoost (300 estimators, lr=0.05, max_depth=6)...
+  Done.
+
+============================================================
+MODEL EVALUATION
+============================================================
+
+==================================================
+  Decision Tree Results
+==================================================
+              precision    recall  f1-score   support
+
+        Safe       0.69      0.79      0.74       723
+     At-Risk       0.79      0.69      0.74       837
+
+    accuracy                           0.74      1560
+   macro avg       0.74      0.74      0.74      1560
+weighted avg       0.74      0.74      0.74      1560
+
+  ROC AUC: 0.7881
+
+==================================================
+  Random Forest Results
+==================================================
+              precision    recall  f1-score   support
+
+        Safe       0.73      0.75      0.74       723
+     At-Risk       0.78      0.76      0.77       837
+
+    accuracy                           0.76      1560
+   macro avg       0.76      0.76      0.76      1560
+weighted avg       0.76      0.76      0.76      1560
+
+  ROC AUC: 0.8430
+
+==================================================
+  XGBoost Results
+==================================================
+              precision    recall  f1-score   support
+
+        Safe       0.74      0.73      0.74       723
+     At-Risk       0.77      0.78      0.77       837
+
+    accuracy                           0.76      1560
+   macro avg       0.76      0.76      0.76      1560
+weighted avg       0.76      0.76      0.76      1560
+
+  ROC AUC: 0.8411
+
+  >> Best model: Random Forest (AUC = 0.8430)
+
+============================================================
+GENERATING VISUALIZATIONS
+============================================================
+
+  Generating decision tree diagram...
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\decision_tree_diagram.png
+
+  Generating feature importance comparison...
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\feature_importance_comparison.png
+
+  Generating ROC curve comparison...
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\roc_curve.png
+
+  Generating confusion matrix (Random Forest)...
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\confusion_matrix.png
+
+  Generating SHAP visualizations (Random Forest)...
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\shap_summary.png
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\shap_waterfall.png
+
+  Generating risk score distribution...
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\risk_score_distribution.png
+
+  Generating feature correlation heatmap...
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\feature_correlation_heatmap.png
+
+============================================================
+SAVING OUTPUTS
+============================================================
+
+  Saving predictions CSV...
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\predictions.csv
+  Shape: (1560, 9)
+  Risk level distribution:
+    Low: 550
+    Medium: 432
+    High: 578
+
+  Saving models...
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\decision_tree_model.pkl
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\random_forest_model.pkl
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\outputs\xgboost_model.pkl
+
+============================================================
+FINAL SUMMARY
+============================================================
+  Training rows:      6,238
+  Test rows:          1,560
+  Features:           5
+
+  Model Performance (ROC AUC):
+    Decision Tree             AUC = 0.7881
+    Random Forest             AUC = 0.8430 <-- BEST
+    XGBoost                   AUC = 0.8411
+
+  Best model:         Random Forest
+  Best AUC:           0.8430
+  Margin over 2nd:    +0.0019
+  Visualizations:     8
+  Predictions saved:  outputs/predictions.csv
+
+[OK] MODEL TRAINING COMPLETE
+
+============================================================
+CONFIRMATION CHECKLIST
+============================================================
+  [OK] Decision Tree trained and saved
+  [OK] Random Forest trained and saved
+  [OK] XGBoost trained and saved
+  [OK] Decision tree diagram saved
+  [OK] Feature importance comparison saved
+  [OK] ROC curve saved
+  [OK] Confusion matrix saved
+  [OK] SHAP summary plot saved
+  [OK] SHAP waterfall plot saved
+  [OK] Feature correlation heatmap saved
+  [OK] Risk score distribution saved
+  [OK] predictions.csv saved

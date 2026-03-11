@@ -1,0 +1,133 @@
+﻿============================================================
+CMS HRRP DATA PREPROCESSING PIPELINE
+============================================================
+============================================================
+STEP 1 ù Loading raw data
+============================================================
+  Loaded C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\data\raw\cms_hrrp_data.csv
+  Shape: (18330, 12)
+
+============================================================
+STEP 2 ù Normalizing column names
+============================================================
+  Columns after normalization:
+    - facility_name
+    - facility_id
+    - state
+    - measure_name
+    - number_of_discharges
+    - footnote
+    - excess_readmission_ratio
+    - predicted_readmission_rate
+    - expected_readmission_rate
+    - number_of_readmissions
+    - start_date
+    - end_date
+
+============================================================
+STEP 3 ù Fixing 'Too Few to Report' in number_of_readmissions
+============================================================
+  Found 3,683 rows with 'Too Few to Report'
+  number_of_readmissions dtype: float64
+  number_of_discharges dtype: float64
+  excess_readmission_ratio dtype: float64
+
+============================================================
+STEP 4 ù Removing footnoted (unreliable) rows
+============================================================
+  Rows with footnote values: 6,987
+  Rows removed: 6,987
+  Shape after: (11343, 12)
+
+============================================================
+STEP 5 ù Dropping rows with missing key columns
+============================================================
+  Missing values before drop:
+    excess_readmission_ratio: 0 missing
+    predicted_readmission_rate: 0 missing
+    expected_readmission_rate: 0 missing
+    number_of_readmissions: 3,545 missing
+    number_of_discharges: 3,545 missing
+
+  Rows removed: 3,545
+  Shape after: (7798, 12)
+
+============================================================
+STEP 6 ù Dropping unnecessary columns
+============================================================
+  Dropped: ['start_date', 'end_date', 'footnote']
+  Remaining columns: ['facility_name', 'facility_id', 'state', 'measure_name', 'number_of_discharges', 'excess_readmission_ratio', 'predicted_readmission_rate', 'expected_readmission_rate', 'number_of_readmissions']
+
+============================================================
+STEP 7 ù Creating target variable: at_risk
+============================================================
+  At-risk (ratio > 1.0): 4,183 (53.6%)
+  Safe    (ratio <= 1.0): 3,615 (46.4%)
+
+============================================================
+STEP 8 ù Engineering new features
+============================================================
+  readmission_gap: mean=0.1403, min=-5.2950, max=7.3043
+  readmission_burden: mean=0.1711, min=0.0140, max=0.5000
+  volume_bucket distribution:
+    Small: 3,845
+    Medium: 2,800
+    Large: 959
+    Very Large: 194
+
+============================================================
+STEP 9 ù Encoding categorical columns
+============================================================
+  state: 51 unique -> state_enc
+  measure_name: 6 unique -> measure_name_enc
+  volume_bucket: 4 unique -> volume_bucket_enc
+
+============================================================
+STEP 10 ù Building model-ready feature set
+============================================================
+  Feature columns (10):
+    - number_of_discharges
+    - excess_readmission_ratio
+    - predicted_readmission_rate
+    - expected_readmission_rate
+    - number_of_readmissions
+    - readmission_gap
+    - readmission_burden
+    - state_enc
+    - measure_name_enc
+    - volume_bucket_enc
+  Target: at_risk
+  Shape: (7798, 11)
+  Null check: 0 total nulls
+
+============================================================
+STEP 11 ù Saving output files
+============================================================
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\data\processed\cleaned_data.csv
+    Shape: (7798, 11)
+  [OK] Saved: C:\Users\amitk\Desktop\hrrp_analysis\hospital_readmission\data\processed\enriched_data.csv
+    Shape: (7798, 16)
+
+============================================================
+STEP 12 ù FINAL SUMMARY
+============================================================
+  Original rows:     18,330
+  Final rows:        7,798
+  Rows dropped:      10,532 (57.5%)
+  Features:          10
+  At-risk hospitals: 4,183 (53.6%)
+  Safe hospitals:    3,615 (46.4%)
+
+[OK] PREPROCESSING COMPLETE
+
+============================================================
+CONFIRMATION CHECKLIST
+============================================================
+  [OK] Column names lowercase with underscores: True
+  [OK] 'Too Few to Report' removed: True
+  [OK] No footnoted rows remain: True
+  [OK] No nulls in key columns: True
+  [OK] at_risk column exists: True
+  [OK] Engineered features exist: True
+  [OK] cleaned_data.csv saved: True
+  [OK] enriched_data.csv saved: True
